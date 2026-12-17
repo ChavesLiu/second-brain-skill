@@ -8,7 +8,7 @@
 
 - `UI_LANG`：用户交互、计划说明、歧义确认、完成报告使用该语言。
 - `KB_LANG`：新建/更新的 wiki 页面、frontmatter 的 `title`/`aliases`、正文、tags、index、overview、conventions、log 使用该语言。
-- 支持 `KB_LANG=zh/en/ja/es/fr/ko`，不再限制为 zh/en。
+- 支持 `KB_LANG=zh/en/ja/es/fr/ko`。
 - 原始素材无论是什么语言，wiki 页面统一按 `KB_LANG` 撰写；专有名词保留原文。
 - 旧页面和旧标签不自动翻译、不迁移；更新旧页面时尽量沿用该库既有 tags 风格，新增 tags 按 `KB_LANG`。
 - 下方中文模板只表示结构。实际写入 wiki 的内容按 `KB_LANG` 自然生成；实际给用户看的文本按 `UI_LANG` 自然生成。

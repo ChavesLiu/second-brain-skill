@@ -7,7 +7,7 @@
 - `UI_LANG`：本流程中所有提问、选项说明、确认和最终报告使用该语言。
 - `INIT_LANG`：由路由提供，固定等于首次/当前 `UI_LANG`，作为新知识库的 `KB_LANG` 写入注册表。
 - init 路由结果中 `kb = null`，本流程不得读取或解引用 `kb.root`、`kb.wiki`、`kb.raw`、`kb.lang`。
-- 不再询问第三个“Wiki 页面语言”问题；新库页面语言默认使用 `INIT_LANG`。
+- 只询问知识库路径和名称，不单独询问 “Wiki 页面语言”；新库页面语言默认使用 `INIT_LANG`。
 - 下方中文模板只表示内容结构。实际创建 `index.md`、`log.md`、`overview.md`、`conventions.md` 时，面向人阅读的标题、说明、摘要、日志均按 `INIT_LANG` 自然生成，不能把中文模板逐字输出到非中文库。
 
 ## 工作流程

@@ -140,16 +140,21 @@ def write_settings_atomic(settings: dict) -> None:
             text=True,
         )
         try:
-            with os.fdopen(fd, "w", encoding="utf-8") as f:
-                json.dump(settings, f, ensure_ascii=False, indent=2)
-                f.write("\n")
-                f.flush()
-                os.fsync(f.fileno())
-            os.replace(tmp_name, SETTINGS_FILE)
-            tmp_name = None
+            stream = os.fdopen(fd, "w", encoding="utf-8")
         except Exception:
-            # fd 已由 fdopen 接管，异常时仅清理临时文件。
+            # fdopen 失败时 fd 仍由本函数持有，需显式关闭。
+            try:
+                os.close(fd)
+            except OSError:
+                pass
             raise
+        with stream:
+            json.dump(settings, stream, ensure_ascii=False, indent=2)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(tmp_name, SETTINGS_FILE)
+        tmp_name = None
     except PermissionError as exc:
         raise RouterError(f"没有权限写入设置: {SETTINGS_FILE}") from exc
     except OSError as exc:

@@ -428,6 +428,7 @@ You **don't need to remember any commands**. Second Brain Skill supports fully n
 | "You were wrong last time, it's actually XX" | Content correction | → Fix corresponding wiki page |
 | "Check if there are any issues with the KB" | Health check | → `lint` workflow |
 | "Delete pages related to XX" | Delete content | → `wipe` workflow |
+| "Reply in English by default" / "Switch the UI to English" | Change interaction language | → `language` subcommand, persisted in `settings.json` |
 
 ### Two Usage Modes
 
@@ -449,6 +450,8 @@ You: "Use tables for comparisons"
 You: "Don't create standalone pages for briefly mentioned concepts"
 → Recorded under the Ingest section of conventions.md
 ```
+
+Exception: explicitly asking to "use a language by default from now on" is a language setting. It is saved to `settings.json` via the `language` subcommand rather than written to `conventions.md`; historical language preferences in `conventions.md` never override the saved interaction language or knowledge base language.
 
 The knowledge base progressively learns your habits as you use it.
 

@@ -426,6 +426,7 @@ python ~/.claude/skills/wiki/scripts/lint.py \
 | "你上次说错了，其实是 XX" | 内容纠正 | → 修正对应 wiki 页面 |
 | "检查下知识库有没有问题" | 健康检查 | → `lint` 工作流 |
 | "删掉 XX 相关的页面" | 删除内容 | → `wipe` 工作流 |
+| "以后默认用英文回复" / "切换为英文界面" | 修改交互语言 | → `language` 子命令，持久化到 `settings.json` |
 
 ### 两种使用模式
 
@@ -447,6 +448,8 @@ python ~/.claude/skills/wiki/scripts/lint.py \
 你："一笔带过的概念不要建独立页"
 → 记录到 conventions.md 的 Ingest 分类下
 ```
+
+例外：明确要求“以后默认用某语言回复/交互”属于语言设置，会通过 `language` 子命令保存到 `settings.json`，不写入 `conventions.md`；`conventions.md` 中的历史语言偏好也不会覆盖已保存的交互语言或知识库语言。
 
 知识库会随着你的使用越来越懂你的习惯。
 

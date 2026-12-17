@@ -217,6 +217,24 @@ class RouterTestCase(unittest.TestCase):
         self.assertFalse(self.settings_file.exists())
         self.assertEqual(list(self.skill_dir.glob(".settings.json.*.tmp")), [])
 
+    def test_fdopen_failure_closes_fd_and_cleans_temp(self):
+        probe_tmp = self.skill_dir / ".settings.json.probe.tmp"
+        fd = os.open(probe_tmp, os.O_CREAT | os.O_RDWR, 0o600)
+        try:
+            with mock.patch.object(router.tempfile, "mkstemp", return_value=(fd, str(probe_tmp))):
+                with mock.patch.object(router.os, "fdopen", side_effect=OSError("fdopen boom")):
+                    result = router.safe_route(["language", "fr"])
+            self.assertEqual(result["status"], "error")
+            # fdopen 失败后 fd 必须已被显式关闭，否则重复关闭不会抛 EBADF。
+            with self.assertRaises(OSError):
+                os.close(fd)
+            self.assertFalse(probe_tmp.exists())
+        finally:
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+
     def test_permission_errors_are_explicit(self):
         self.write_settings({"interaction_language": "zh"})
         with mock.patch("builtins.open", side_effect=PermissionError("denied")):

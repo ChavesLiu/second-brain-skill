@@ -148,5 +148,5 @@ Second Brain — LLM 驱动的知识库管理工具
 在常规读取 workflow/kb 之前处理，不要求已有知识库。
 
 - 无参数：用当前 `UI_LANG` 显示当前交互语言和支持语言列表。
-- 有语言代码：必须已经由 router 原子保存到 `settings.json` 顶层 `interaction_language`；成功后用新 `ui_lang` 报告已切换，字段名使用 `interaction_language`。
+- 有语言代码：必须已经由 router 原子保存到 `settings.json` 顶层 `interaction_language`；成功后用新 `ui_lang` 报告已切换，字段名使用 `interaction_language`。后续新建知识库时，`init` 返回的 `init_lang` 会随之使用新的 `ui_lang` 作为默认内容语言。
 - 非支持代码：用当前 `UI_LANG` 报错并列出 `zh/en/ja/es/fr/ko`。
